@@ -27,12 +27,14 @@ export default function AddActivityModal({
   const [time, setTime] = useState('09:00')
   const [tag, setTag] = useState<ActivityMock['tag']>('Culture')
   const [notes, setNotes] = useState('')
+  const [cost, setCost] = useState('')
 
   function reset() {
     setTitle('')
     setTime('09:00')
     setTag('Culture')
     setNotes('')
+    setCost('')
   }
 
   function handleClose() {
@@ -43,12 +45,14 @@ export default function AddActivityModal({
   function handleAdd() {
     const trimmedTitle = title.trim()
     if (!trimmedTitle) return
+    const parsedCost = parseFloat(cost)
     onAdd({
       title: trimmedTitle,
       time,
       tag,
       notes: notes.trim() || undefined,
       dayIndex,
+      cost: isNaN(parsedCost) ? undefined : Math.max(0, parsedCost),
     })
     reset()
     onClose()
@@ -59,6 +63,7 @@ export default function AddActivityModal({
     setTime(t.time)
     setTag(t.tag)
     setNotes(t.notes ?? '')
+    setCost(t.cost != null ? String(t.cost) : '')
   }
 
   const valid = title.trim() !== '' && time !== ''
@@ -158,16 +163,33 @@ export default function AddActivityModal({
                 </label>
               </div>
 
-              {/* Notes */}
-              <label className="grid gap-2 text-sm">
-                <span className="text-slate-300">Notes (optional)</span>
-                <input
-                  className="tl-input"
-                  placeholder="Any helpful notes…"
-                  value={notes}
-                  onChange={(e) => setNotes(e.target.value)}
-                />
-              </label>
+              {/* Cost + Notes row */}
+              <div className="grid grid-cols-2 gap-3">
+                <label className="grid gap-2 text-sm">
+                  <span className="text-slate-300">Cost (USD, optional)</span>
+                  <div className="relative">
+                    <span className="absolute left-3 top-1/2 -translate-y-1/2 text-sm text-slate-500">$</span>
+                    <input
+                      className="tl-input pl-7"
+                      type="number"
+                      min="0"
+                      step="1"
+                      placeholder="0"
+                      value={cost}
+                      onChange={(e) => setCost(e.target.value)}
+                    />
+                  </div>
+                </label>
+                <label className="grid gap-2 text-sm">
+                  <span className="text-slate-300">Notes (optional)</span>
+                  <input
+                    className="tl-input"
+                    placeholder="Any helpful notes…"
+                    value={notes}
+                    onChange={(e) => setNotes(e.target.value)}
+                  />
+                </label>
+              </div>
 
               {/* Actions */}
               <div className="flex items-center justify-end gap-2 pt-1">

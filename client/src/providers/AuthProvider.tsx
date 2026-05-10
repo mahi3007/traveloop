@@ -28,6 +28,14 @@ export default function AuthProvider({ children }: PropsWithChildren) {
   const [token, setTokenState] = useState<string | null>(getToken())
 
   const refresh = useCallback(async () => {
+    // ── Dev-only mock bypass ───────────────────────────────────────────────────
+    if (import.meta.env.VITE_MOCK_AUTH === 'true') {
+      setUser({ id: 'dev-user', email: 'dev@traveloop.local', name: 'Dev User' })
+      setStatus('authenticated')
+      return
+    }
+    // ──────────────────────────────────────────────────────────────────────────
+
     const stored = getToken()
     setTokenState(stored)
 

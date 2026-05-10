@@ -20,6 +20,7 @@ export default function AppLayout({ title, children }: Props) {
   const navLinks = [
     { label: 'Dashboard', path: '/dashboard' },
     { label: 'Itinerary', path: '/itinerary' },
+    { label: 'Budget', path: '/budget' },
   ]
 
   return (
