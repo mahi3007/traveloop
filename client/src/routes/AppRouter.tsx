@@ -3,6 +3,7 @@ import { Navigate, Route, Routes, useLocation } from 'react-router-dom'
 import Dashboard from '../pages/Dashboard'
 import ItineraryBuilder from '../pages/ItineraryBuilder'
 import BudgetAnalytics from '../pages/BudgetAnalytics'
+import MyTripsPage from '../pages/MyTrips'
 import Login from '../pages/Login'
 import Signup from '../pages/Signup'
 import Spinner from '../components/ui/Spinner'
@@ -40,6 +41,14 @@ export default function AppRouter() {
           element={
             <ProtectedRoute>
               <Dashboard />
+            </ProtectedRoute>
+          }
+        />
+        <Route
+          path="/trips"
+          element={
+            <ProtectedRoute>
+              <MyTripsPage />
             </ProtectedRoute>
           }
         />

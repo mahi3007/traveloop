@@ -5,7 +5,7 @@ export type ActivityMock = {
   notes?: string
   dayIndex: number
   tag: 'Food' | 'Culture' | 'Nature' | 'Transit' | 'Night'
-  cost?: number // estimated cost in USD (optional, default 0)
+  cost?: number // estimated cost in INR (optional, default 0)
 }
 
 export type CityMock = {
@@ -16,14 +16,14 @@ export type CityMock = {
   endDate: string
   accent: 'cyan' | 'violet' | 'fuchsia'
   activities: ActivityMock[]
-  budget?: number // per-city budget cap in USD (optional)
+  budget?: number // per-city budget cap in INR (optional)
 }
 
 export type ItineraryMock = {
   id: string
   name: string
   cities: CityMock[]
-  totalBudget?: number // overall trip budget in USD (optional)
+  totalBudget?: number // overall trip budget in INR (optional)
 }
 
 export const mockActivityLibrary: Array<{

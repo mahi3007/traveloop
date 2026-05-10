@@ -1,6 +1,6 @@
 import { motion } from 'framer-motion'
 import type { BudgetAnalysis } from '../../lib/budgetEngine'
-import { formatUSD, healthColor, healthLabel } from '../../lib/budgetEngine'
+import { formatINR, healthColor, healthLabel } from '../../lib/budgetEngine'
 import { accentClasses } from '../itinerary/itineraryStyles'
 
 type Props = {
@@ -71,7 +71,7 @@ function CityProgressBar({ city, delay = 0 }: { city: BudgetAnalysis['cityBreakd
             transition={{ duration: 1.5, repeat: Infinity }}
             className="mt-1.5 text-[10px] font-medium text-rose-400"
           >
-            ⚠ Over budget by {formatUSD(city.spent - city.budget)}
+            ⚠ Over budget by {formatINR(city.spent - city.budget)}
           </motion.div>
         )}
       </div>
@@ -79,17 +79,17 @@ function CityProgressBar({ city, delay = 0 }: { city: BudgetAnalysis['cityBreakd
       {/* Stats row */}
       <div className="mt-3 grid grid-cols-3 gap-2 text-center">
         <div>
-          <div className="text-xs font-semibold">{formatUSD(city.spent)}</div>
+          <div className="text-xs font-semibold">{formatINR(city.spent)}</div>
           <div className="text-[10px] text-slate-500">spent</div>
         </div>
         <div>
           <div className="text-xs font-semibold">
-            {city.budget > 0 ? formatUSD(Math.max(0, city.budget - city.spent)) : '—'}
+            {city.budget > 0 ? formatINR(Math.max(0, city.budget - city.spent)) : '—'}
           </div>
           <div className="text-[10px] text-slate-500">left</div>
         </div>
         <div>
-          <div className="text-xs font-semibold">{formatUSD(city.dailyAvg)}</div>
+          <div className="text-xs font-semibold">{formatINR(city.dailyAvg)}</div>
           <div className="text-[10px] text-slate-500">per day</div>
         </div>
       </div>

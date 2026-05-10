@@ -166,9 +166,9 @@ export default function AddActivityModal({
               {/* Cost + Notes row */}
               <div className="grid grid-cols-2 gap-3">
                 <label className="grid gap-2 text-sm">
-                  <span className="text-slate-300">Cost (USD, optional)</span>
+                  <span className="text-slate-300">Cost (INR, optional)</span>
                   <div className="relative">
-                    <span className="absolute left-3 top-1/2 -translate-y-1/2 text-sm text-slate-500">$</span>
+                    <span className="absolute left-3 top-1/2 -translate-y-1/2 text-sm text-slate-500">₹</span>
                     <input
                       className="tl-input pl-7"
                       type="number"

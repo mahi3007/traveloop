@@ -1,6 +1,6 @@
 import { AnimatePresence, motion } from 'framer-motion'
 import type { BudgetAnalysis } from '../../lib/budgetEngine'
-import { formatUSD, healthColor } from '../../lib/budgetEngine'
+import { formatINR, healthColor } from '../../lib/budgetEngine'
 import AnimatedNumber from './AnimatedNumber'
 
 type Props = {
@@ -143,8 +143,8 @@ export default function BudgetOverviewCard({ analysis, itineraryName }: Props) {
           />
         </div>
         <div className="mt-1.5 flex items-center justify-between text-[11px] text-slate-500">
-          <span>{formatUSD(totalSpent)} spent</span>
-          <span>{formatUSD(totalBudget)} total</span>
+          <span>{formatINR(totalSpent)} spent</span>
+          <span>{formatINR(totalBudget)} total</span>
         </div>
       </div>
 

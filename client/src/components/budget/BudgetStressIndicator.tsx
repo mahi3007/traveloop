@@ -1,6 +1,6 @@
 import { motion } from 'framer-motion'
 import type { BudgetAnalysis } from '../../lib/budgetEngine'
-import { formatUSD, healthColor } from '../../lib/budgetEngine'
+import { formatINR, healthColor } from '../../lib/budgetEngine'
 
 type Props = {
   analysis: BudgetAnalysis
@@ -118,7 +118,7 @@ export default function BudgetStressIndicator({ analysis }: Props) {
         <div className="mt-4 w-full grid grid-cols-2 gap-2">
           <div className="rounded-2xl border border-white/[0.07] bg-white/[0.03] p-3 text-center">
             <div className="text-xs text-slate-500">Spent</div>
-            <div className="mt-1 text-sm font-semibold">{formatUSD(analysis.totalSpent)}</div>
+            <div className="mt-1 text-sm font-semibold">{formatINR(analysis.totalSpent)}</div>
           </div>
           <div className="rounded-2xl border border-white/[0.07] bg-white/[0.03] p-3 text-center">
             <div className="text-xs text-slate-500">Remaining</div>
@@ -126,7 +126,7 @@ export default function BudgetStressIndicator({ analysis }: Props) {
               className="mt-1 text-sm font-semibold"
               style={{ color: analysis.totalRemaining === 0 ? '#f87171' : undefined }}
             >
-              {formatUSD(analysis.totalRemaining)}
+              {formatINR(analysis.totalRemaining)}
             </div>
           </div>
         </div>

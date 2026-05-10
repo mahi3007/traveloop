@@ -1,15 +1,9 @@
-// This is your Prisma schema file,
-// learn more about it in the docs: https://pris.ly/d/prisma-schema
-
-// Looking for ways to speed up your queries, or scale easily with your serverless or edge functions?
-// Try Prisma Accelerate: https://pris.ly/cli/accelerate-init
-
 generator client {
   provider = "prisma-client-js"
 }
 
 datasource db {
-  provider = "postgresql"
+  provider = "sqlite"
   url      = env("DATABASE_URL")
 }
 
@@ -18,6 +12,7 @@ model User {
   email        String   @unique
   name         String?
   passwordHash String
+  avatarUrl    String?
   createdAt    DateTime @default(now())
   updatedAt    DateTime @updatedAt
 
@@ -25,13 +20,86 @@ model User {
 }
 
 model Trip {
-  id        String   @id @default(uuid())
-  userId    String
-  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
-  name      String
-  startDate DateTime
-  endDate   DateTime
-  createdAt DateTime @default(now())
+  id          String   @id @default(uuid())
+  userId      String
+  user        User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  name        String
+  description String?
+  coverImage  String?
+  startDate   DateTime
+  endDate     DateTime
+  isPublic    Boolean  @default(false)
+  budgetTotal Float?
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  stops          TripStop[]
+  checklistItems ChecklistItem[]
+  notes          TripNote[]
 
   @@index([userId])
+}
+
+model City {
+  id        String   @id @default(uuid())
+  name      String
+  country   String
+  vibe      String?
+  popular   Boolean  @default(false)
+  accent    String   @default("cyan")
+
+  stops TripStop[]
+}
+
+model TripStop {
+  id        String   @id @default(uuid())
+  tripId    String
+  trip      Trip     @relation(fields: [tripId], references: [id], onDelete: Cascade)
+  cityId    String
+  city      City     @relation(fields: [cityId], references: [id], onDelete: Cascade)
+  startDate DateTime
+  endDate   DateTime
+  order     Int      @default(0)
+  budget    Float?
+  
+  activities Activity[]
+
+  @@index([tripId])
+  @@index([cityId])
+}
+
+model Activity {
+  id          String   @id @default(uuid())
+  stopId      String
+  stop        TripStop @relation(fields: [stopId], references: [id], onDelete: Cascade)
+  title       String
+  description String?
+  tag         String   // Food, Culture, Nature, Transit, Night
+  cost        Float    @default(0)
+  dayIndex    Int      @default(0)
+  
+  @@index([stopId])
+}
+
+model ChecklistItem {
+  id       String  @id @default(uuid())
+  tripId   String
+  trip     Trip    @relation(fields: [tripId], references: [id], onDelete: Cascade)
+  text     String
+  isPacked Boolean @default(false)
+  category String? // e.g., Clothing, Electronics
+  
+  @@index([tripId])
+}
+
+model TripNote {
+  id        String   @id @default(uuid())
+  tripId    String
+  trip      Trip     @relation(fields: [tripId], references: [id], onDelete: Cascade)
+  title     String?
+  content   String
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  
+  @@index([tripId])
 }

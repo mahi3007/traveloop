@@ -7,7 +7,7 @@ import {
   Tooltip,
 } from 'recharts'
 import type { BudgetAnalysis } from '../../lib/budgetEngine'
-import { formatUSD, healthColor, healthLabel } from '../../lib/budgetEngine'
+import { formatINR, healthColor, healthLabel } from '../../lib/budgetEngine'
 
 type Props = {
   analysis: BudgetAnalysis
@@ -34,7 +34,7 @@ function CustomTooltip({
         <div className="h-2.5 w-2.5 rounded-full" style={{ background: color }} />
         <span className="text-slate-300">{name}</span>
       </div>
-      <div className="mt-1 font-semibold">{formatUSD(value)}</div>
+      <div className="mt-1 font-semibold">{formatINR(value)}</div>
     </div>
   )
 }
@@ -101,7 +101,7 @@ export default function SpendingBreakdownChart({ analysis }: Props) {
             {/* Center label */}
             <div className="pointer-events-none absolute inset-0 flex flex-col items-center justify-center">
               <div className="text-xs text-slate-500">Total</div>
-              <div className="text-sm font-semibold">{formatUSD(totalSpent)}</div>
+              <div className="text-sm font-semibold">{formatINR(totalSpent)}</div>
             </div>
           </div>
 
@@ -122,7 +122,7 @@ export default function SpendingBreakdownChart({ analysis }: Props) {
                 <div className="flex min-w-0 flex-1 items-center justify-between gap-2">
                   <span className="text-[11px] text-slate-400">{c.tag}</span>
                   <div className="flex items-center gap-1.5">
-                    <span className="text-[11px] font-medium">{formatUSD(c.totalCost)}</span>
+                    <span className="text-[11px] font-medium">{formatINR(c.totalCost)}</span>
                     <span className="text-[10px] text-slate-600">{c.percentage}%</span>
                   </div>
                 </div>

@@ -1,6 +1,6 @@
 import { animate, motion, useMotionValue, useTransform } from 'framer-motion'
 import { useEffect } from 'react'
-import { formatUSD } from '../../lib/budgetEngine'
+import { formatINR } from '../../lib/budgetEngine'
 
 export default function AnimatedNumber({
   value,
@@ -27,7 +27,7 @@ export default function AnimatedNumber({
 
   const formatted = useTransform(node, (latest) => {
     if (isCurrency) {
-      return formatUSD(Math.round(latest))
+      return formatINR(Math.round(latest))
     }
     return prefix + Math.round(latest) + suffix
   })

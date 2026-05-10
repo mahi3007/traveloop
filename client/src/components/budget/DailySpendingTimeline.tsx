@@ -10,7 +10,7 @@ import {
   YAxis,
 } from 'recharts'
 import type { BudgetAnalysis } from '../../lib/budgetEngine'
-import { formatUSD } from '../../lib/budgetEngine'
+import { formatINR } from '../../lib/budgetEngine'
 
 type Props = {
   analysis: BudgetAnalysis
@@ -37,10 +37,10 @@ function CustomTooltip({
       <div className="mb-1.5 text-[11px] font-semibold text-slate-300">
         {label} · {entry?.city}
       </div>
-      <div className="text-xs text-slate-200">{formatUSD(entry?.total ?? 0)}</div>
+      <div className="text-xs text-slate-200">{formatINR(entry?.total ?? 0)}</div>
       {entry?.activities?.map((a, i) => (
         <div key={i} className="mt-1 text-[10px] text-slate-500">
-          {a.title} — {a.cost > 0 ? formatUSD(a.cost) : 'free'}
+          {a.title} — {a.cost > 0 ? formatINR(a.cost) : 'free'}
         </div>
       ))}
     </div>
@@ -70,13 +70,13 @@ export default function DailySpendingTimeline({ analysis }: Props) {
             <div className="text-right">
               <div className="text-[10px] text-slate-500">Peak day</div>
               <div className="text-xs font-semibold text-amber-300">
-                {peakDay.label} — {formatUSD(peakDay.total)}
+                {peakDay.label} — {formatINR(peakDay.total)}
               </div>
             </div>
           ) : null}
           <div className="text-right">
             <div className="text-[10px] text-slate-500">Daily avg</div>
-            <div className="text-xs font-semibold">{formatUSD(avgDailyCost)}</div>
+            <div className="text-xs font-semibold">{formatINR(avgDailyCost)}</div>
           </div>
         </div>
       </div>

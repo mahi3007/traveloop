@@ -17,6 +17,7 @@ import {
 import AnimatedBackground from '../components/auth/AnimatedBackground'
 import GlassCard from '../components/ui/GlassCard'
 import PageTransition from '../components/ui/PageTransition'
+import { useNavigate } from 'react-router-dom'
 import { useAuth } from '../hooks/useAuth'
 import AppLayout from '../layouts/AppLayout'
 import { getDashboardSummary, type DashboardSummary } from '../services/dashboard'
@@ -148,7 +149,7 @@ function clamp(n: number, min: number, max: number) {
 function formatCurrency(amount: number) {
   return new Intl.NumberFormat(undefined, {
     style: 'currency',
-    currency: 'USD',
+    currency: 'INR',
     maximumFractionDigits: 0,
   }).format(amount)
 }
@@ -193,6 +194,7 @@ function accentClasses(accent: TripMock['accent'] | DestinationMock['accent']) {
 
 export default function DashboardPage() {
   const { user } = useAuth()
+  const navigate = useNavigate()
   const [data, setData] = useState<DashboardSummary | null>(null)
   const [error, setError] = useState<string | null>(null)
 
@@ -218,9 +220,18 @@ export default function DashboardPage() {
   const chartData = useMemo(() => data?.activitySeries ?? [], [data])
 
   const upcoming = useMemo(() => {
-    // Prefer richer mock trip data for the premium dashboard sections.
-    return mockTrips
-  }, [])
+    const real = data?.upcomingTrips ?? []
+    if (real.length >= 3) return real.slice(0, 3)
+    const filler = mockTrips.filter(m => !real.find(r => r.name === m.name))
+    return [...real, ...filler].slice(0, 3)
+  }, [data])
+
+  const popular = useMemo(() => {
+    const real = data?.popularDestinations ?? []
+    if (real.length >= 6) return real.slice(0, 6)
+    const filler = mockDestinations.filter(m => !real.find(r => r.name === m.name))
+    return [...real, ...filler].slice(0, 6)
+  }, [data])
 
   const budgetTotals = useMemo(() => {
     const total = upcoming.reduce((sum, t) => sum + t.budgetTotal, 0)
@@ -340,7 +351,7 @@ export default function DashboardPage() {
                 </p>
 
                 <div className="mt-8 flex flex-wrap items-center gap-4">
-                  <button className="tl-btn tl-btn-primary" type="button">
+                  <button className="tl-btn tl-btn-primary" type="button" onClick={() => navigate('/itinerary')}>
                     Plan New Trip
                   </button>
                   <div className="text-[13px] text-slate-500">
@@ -654,7 +665,7 @@ export default function DashboardPage() {
 
                 <div className="mt-6 overflow-x-auto pb-4">
                   <div className="flex min-w-max gap-5 pr-2">
-                    {mockDestinations.map((d) => {
+                    {popular.map((d) => {
                       const a = accentClasses(d.accent)
                       return (
                         <motion.div

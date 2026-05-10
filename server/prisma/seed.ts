@@ -16,27 +16,52 @@ async function main() {
     select: { id: true },
   })
 
+  // Create some cities
+  const tokyo = await prisma.city.create({
+    data: { name: 'Tokyo', country: 'Japan', vibe: 'Neon & Temples', popular: true, accent: 'cyan' }
+  })
+  const kyoto = await prisma.city.create({
+    data: { name: 'Kyoto', country: 'Japan', vibe: 'Traditional', popular: true, accent: 'violet' }
+  })
+
   const existingTrips = await prisma.trip.count({ where: { userId: user.id } })
   if (existingTrips === 0) {
-    await prisma.trip.createMany({
-      data: [
-        {
-          userId: user.id,
-          name: 'Tokyo Loop',
-          startDate: new Date('2026-06-14T00:00:00.000Z'),
-          endDate: new Date('2026-06-23T00:00:00.000Z'),
-        },
-        {
-          userId: user.id,
-          name: 'Reykjavík Aurora',
-          startDate: new Date('2026-09-03T00:00:00.000Z'),
-          endDate: new Date('2026-09-10T00:00:00.000Z'),
-        },
-      ],
+    const trip = await prisma.trip.create({
+      data: {
+        userId: user.id,
+        name: 'Japan Loop',
+        startDate: new Date('2026-06-14T00:00:00.000Z'),
+        endDate: new Date('2026-06-23T00:00:00.000Z'),
+        budgetTotal: 2600,
+        stops: {
+          create: [
+            {
+              cityId: tokyo.id,
+              startDate: new Date('2026-06-14T00:00:00.000Z'),
+              endDate: new Date('2026-06-18T00:00:00.000Z'),
+              order: 0,
+              budget: 1500,
+              activities: {
+                create: [
+                  { title: 'Shibuya Crossing', tag: 'Culture', cost: 0, dayIndex: 0 },
+                  { title: 'Sushi Dinner', tag: 'Food', cost: 120, dayIndex: 0 },
+                ]
+              }
+            },
+            {
+              cityId: kyoto.id,
+              startDate: new Date('2026-06-18T00:00:00.000Z'),
+              endDate: new Date('2026-06-23T00:00:00.000Z'),
+              order: 1,
+              budget: 1100,
+            }
+          ]
+        }
+      },
     })
   }
 
-  console.log('Seeded demo user:', email)
+  console.log('Seeded demo user and trips:', email)
 }
 
 main()

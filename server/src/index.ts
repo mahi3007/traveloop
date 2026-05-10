@@ -7,6 +7,7 @@ import morgan from 'morgan'
 import { env } from './lib/env'
 import { createAuthRouter } from './routes/auth'
 import { createDashboardRouter } from './routes/dashboard'
+import { createTripsRouter } from './routes/trips'
 
 const prisma = new PrismaClient()
 
@@ -27,6 +28,7 @@ async function main() {
 
   app.use('/api/auth', createAuthRouter(prisma))
   app.use('/api', createDashboardRouter(prisma))
+  app.use('/api/trips', createTripsRouter(prisma))
 
   app.use((req, res) => {
     res.status(404).json({ message: `Route not found: ${req.method} ${req.path}` })
