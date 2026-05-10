@@ -107,22 +107,21 @@ function StatCard({
   return (
     <motion.div
       variants={sectionVariants}
-      whileHover={{ y: -3, scale: 1.02 }}
-      transition={{ type: 'spring', stiffness: 380, damping: 24 }}
-      className={`relative overflow-hidden glass rounded-2xl p-4 ring-1 ${a.ring}`}
+      whileHover={{ y: -2, scale: 1.01 }}
+      transition={{ type: 'spring', stiffness: 400, damping: 30 }}
+      className={`relative overflow-hidden rounded-xl border border-white/[0.04] bg-white/[0.02] p-4 text-center`}
     >
-      <div className={`absolute -right-6 -top-6 h-20 w-20 rounded-full blur-2xl ${a.glow}`} />
-      <div className="relative text-center">
+      <div className="relative">
         <motion.div
           key={String(value)}
           initial={{ opacity: 0, y: -4 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.25 }}
-          className="text-2xl font-semibold"
+          className={`text-2xl font-semibold tracking-tight ${a.text}`}
         >
           {value}
         </motion.div>
-        <div className="mt-0.5 text-[11px] text-slate-400">{label}</div>
+        <div className="mt-1 text-[11px] font-medium uppercase tracking-wider text-slate-500">{label}</div>
       </div>
     </motion.div>
   )

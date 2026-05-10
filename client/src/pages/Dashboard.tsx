@@ -322,50 +322,49 @@ export default function DashboardPage() {
             animate="show"
             className="grid gap-6"
           >
-            <motion.div variants={item} className="grid gap-4 md:grid-cols-12">
-              <div className="md:col-span-8">
-                <div className="inline-flex items-center gap-2 rounded-full border border-glass bg-white/[0.06] px-3 py-1 text-xs text-slate-200/90">
-                  <span className="h-2 w-2 rounded-full bg-cyan-300/70" />
-                  premium travel dashboard
+            <motion.div variants={item} className="grid gap-6 md:grid-cols-12">
+              <div className="md:col-span-8 flex flex-col justify-center">
+                <div className="inline-flex w-fit items-center gap-2 rounded-full border border-white/10 bg-white/5 px-3 py-1.5 text-xs font-medium text-slate-300">
+                  <span className="h-1.5 w-1.5 rounded-full bg-cyan-400" />
+                  Premium travel dashboard
                 </div>
 
-                <h1 className="mt-4 text-4xl font-semibold leading-tight">
+                <h1 className="mt-6 text-4xl font-medium tracking-tight sm:text-5xl">
                   Welcome back{user?.name ? `, ${user.name}` : ''}.
-                  <span className="block text-slate-200/90">
-                    Let’s loop your next <span className="gradient-text">itinerary</span>.
+                  <span className="block mt-1 text-slate-500">
+                    Let’s loop your next itinerary.
                   </span>
                 </h1>
-                <p className="mt-3 max-w-2xl text-sm text-slate-300/90">
-                  Track trips, budgets, and momentum — all in one glassy, futuristic cockpit.
+                <p className="mt-4 max-w-xl text-[15px] leading-relaxed text-slate-400">
+                  Track trips, budgets, and momentum — all in one refined, futuristic cockpit built for precision travel planning.
                 </p>
 
-                <div className="mt-5 flex flex-wrap items-center gap-3">
+                <div className="mt-8 flex flex-wrap items-center gap-4">
                   <button className="tl-btn tl-btn-primary" type="button">
                     Plan New Trip
                   </button>
-                  <div className="text-xs text-slate-400">
-                    Smooth hover • animated cards • responsive grid
+                  <div className="text-[13px] text-slate-500">
+                    End-to-end sync • real-time analytics
                   </div>
                 </div>
 
                 {error ? (
-                  <div className="mt-4 text-xs text-amber-200/90">
+                  <div className="mt-4 text-xs text-rose-400">
                     {error}
                   </div>
                 ) : null}
               </div>
 
               <motion.div variants={item} className="md:col-span-4">
-                <GlassCard className="relative overflow-hidden p-6">
-                  <div className="absolute -right-10 -top-10 h-40 w-40 rounded-full bg-cyan-400/10 blur-2xl" />
-                  <div className="absolute -bottom-16 -left-16 h-48 w-48 rounded-full bg-fuchsia-400/10 blur-2xl" />
+                <GlassCard className="relative overflow-hidden p-6 sm:p-8 flex flex-col h-full justify-between">
+                  <div className="absolute top-0 right-0 h-full w-1/2 bg-gradient-to-l from-cyan-400/5 to-transparent pointer-events-none" />
 
                   <div className="relative">
-                    <div className="text-sm text-slate-400">Next up</div>
-                    <div className="mt-1 text-lg font-semibold">
+                    <div className="text-[13px] font-medium uppercase tracking-wider text-slate-500">Next up</div>
+                    <div className="mt-2 text-2xl font-semibold tracking-tight text-white">
                       {nextTrip ? nextTrip.name : 'No trip queued'}
                     </div>
-                    <div className="mt-2 text-xs text-slate-400">
+                    <div className="mt-2 text-[13px] text-slate-400">
                       {nextTrip ? (
                         <span>
                           {formatDate(nextTrip.startDate)} → {formatDate(nextTrip.endDate)} • {nextTrip.destination}
@@ -375,16 +374,16 @@ export default function DashboardPage() {
                       )}
                     </div>
 
-                    <div className="mt-5 grid grid-cols-2 gap-3">
-                      <div className="glass rounded-2xl p-3">
-                        <div className="text-[11px] text-slate-400">Budget left</div>
-                        <div className="mt-1 text-sm font-semibold">
+                    <div className="mt-8 grid grid-cols-2 gap-4">
+                      <div className="glass rounded-xl p-4">
+                        <div className="text-xs font-medium text-slate-500">Budget left</div>
+                        <div className="mt-1.5 text-base font-semibold text-white">
                           {formatCurrency(budgetTotals.remaining)}
                         </div>
                       </div>
-                      <div className="glass rounded-2xl p-3">
-                        <div className="text-[11px] text-slate-400">Momentum</div>
-                        <div className="mt-1 text-sm font-semibold">{momentum}/100</div>
+                      <div className="glass rounded-xl p-4">
+                        <div className="text-xs font-medium text-slate-500">Momentum</div>
+                        <div className="mt-1.5 text-base font-semibold text-white">{momentum}/100</div>
                       </div>
                     </div>
                   </div>
@@ -397,18 +396,16 @@ export default function DashboardPage() {
               className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4"
             >
               {stats.map((s) => {
-                const a = accentClasses(s.accent)
                 return (
                   <motion.div
                     key={s.label}
-                    whileHover={{ y: -4, scale: 1.01 }}
-                    transition={{ type: 'spring', stiffness: 380, damping: 26 }}
+                    whileHover={{ y: -2, scale: 1.01 }}
+                    transition={{ type: 'spring', stiffness: 400, damping: 30 }}
                   >
-                    <GlassCard className={`relative overflow-hidden p-5 ring-1 ${a.ring}`}>
-                      <div className={`absolute -right-10 -top-10 h-28 w-28 rounded-full blur-2xl ${a.glow}`} />
+                    <GlassCard className="relative overflow-hidden p-6 border-white/[0.04]">
                       <div className="relative">
-                        <div className="text-xs text-slate-400">{s.label}</div>
-                        <div className="mt-2 text-3xl font-semibold tracking-tight">
+                        <div className="text-[13px] font-medium text-slate-500">{s.label}</div>
+                        <div className="mt-3 text-3xl font-semibold tracking-tight text-white">
                           {s.value}
                         </div>
                         <div className="mt-2 text-xs text-slate-400">{s.hint}</div>
@@ -424,13 +421,12 @@ export default function DashboardPage() {
                 <GlassCard className="p-6">
                   <div className="flex items-center justify-between">
                     <div>
-                      <div className="text-sm text-slate-400">Upcoming trips</div>
-                      <div className="mt-1 text-lg font-semibold">Next on deck</div>
+                      <div className="text-[13px] uppercase tracking-wider text-slate-500">Upcoming trips</div>
+                      <div className="mt-1 text-xl font-semibold text-white">Next on deck</div>
                     </div>
-                    <div className="text-xs text-slate-500">mock trip data</div>
                   </div>
 
-                  <div className="mt-5 grid gap-4 md:grid-cols-2">
+                  <div className="mt-6 grid gap-5 md:grid-cols-2">
                     {upcoming.map((t) => {
                       const a = accentClasses(t.accent)
                       const until = daysUntil(t.startDate)
@@ -439,45 +435,45 @@ export default function DashboardPage() {
                       return (
                         <motion.div
                           key={t.id}
-                          whileHover={{ y: -4 }}
-                          transition={{ type: 'spring', stiffness: 380, damping: 26 }}
-                          className={`glass rounded-2xl p-4 ring-1 ${a.ring}`}
+                          whileHover={{ y: -2 }}
+                          transition={{ type: 'spring', stiffness: 400, damping: 30 }}
+                          className={`rounded-xl border border-white/[0.06] bg-white/[0.02] p-5 hover:bg-white/[0.04] transition-colors`}
                         >
                           <div className="flex items-start justify-between gap-3">
                             <div>
-                              <div className="text-sm font-semibold">{t.name}</div>
-                              <div className="mt-1 text-xs text-slate-400">
+                              <div className="text-base font-semibold text-white">{t.name}</div>
+                              <div className="mt-1.5 text-xs text-slate-400">
                                 {formatDate(t.startDate)} → {formatDate(t.endDate)} • {t.destination}
                               </div>
                             </div>
-                            <div className={`rounded-full border px-3 py-1 text-[11px] ${a.badge}`}>
+                            <div className={`rounded-lg border px-2.5 py-1 text-[11px] font-medium ${a.badge}`}>
                               {badgeText}
                             </div>
                           </div>
 
-                          <div className="mt-4 grid grid-cols-2 gap-3">
-                            <div className="glass rounded-xl p-3">
-                              <div className="text-[11px] text-slate-400">Budget</div>
-                              <div className="mt-1 text-sm font-semibold">
+                          <div className="mt-5 grid grid-cols-2 gap-4">
+                            <div>
+                              <div className="text-[11px] text-slate-500">Budget</div>
+                              <div className="mt-1 text-[13px] font-semibold text-white">
                                 {formatCurrency(t.budgetTotal)}
                               </div>
                             </div>
-                            <div className="glass rounded-xl p-3">
-                              <div className="text-[11px] text-slate-400">Spent</div>
-                              <div className="mt-1 text-sm font-semibold">
+                            <div>
+                              <div className="text-[11px] text-slate-500">Spent</div>
+                              <div className="mt-1 text-[13px] font-semibold text-white">
                                 {formatCurrency(t.budgetSpent)}
                               </div>
                             </div>
                           </div>
 
-                          <div className="mt-4">
-                            <div className="flex items-center justify-between text-[11px] text-slate-400">
+                          <div className="mt-5">
+                            <div className="flex items-center justify-between text-[11px] font-medium text-slate-400">
                               <span>Budget usage</span>
                               <span className={`${a.text}`}>{Math.round(pct)}%</span>
                             </div>
-                            <div className="mt-2 h-2 overflow-hidden rounded-full bg-white/5">
+                            <div className="mt-2 h-1.5 overflow-hidden rounded-full bg-white/[0.04]">
                               <motion.div
-                                className="h-full origin-left rounded-full bg-gradient-to-r from-cyan-400/60 to-fuchsia-400/60"
+                                className="h-full origin-left rounded-full bg-gradient-to-r from-cyan-400 to-fuchsia-400"
                                 initial={{ scaleX: 0 }}
                                 animate={{ scaleX: clamp(pct / 100, 0, 1) }}
                                 transition={{ duration: 0.55, ease: 'easeOut' }}
@@ -485,11 +481,11 @@ export default function DashboardPage() {
                             </div>
                           </div>
 
-                          <div className="mt-4 flex flex-wrap gap-2">
+                          <div className="mt-5 flex flex-wrap gap-2">
                             {t.highlights.slice(0, 3).map((h) => (
                               <span
                                 key={h}
-                                className="rounded-full border border-glass bg-white/[0.04] px-2.5 py-1 text-[11px] text-slate-300"
+                                className="rounded-md bg-white/5 px-2 py-1 text-[11px] text-slate-300"
                               >
                                 {h}
                               </span>
@@ -507,45 +503,44 @@ export default function DashboardPage() {
                   <GlassCard className="p-6">
                     <div className="flex items-center justify-between">
                       <div>
-                        <div className="text-sm text-slate-400">Budget overview</div>
-                        <div className="mt-1 text-lg font-semibold">Totals</div>
+                        <div className="text-[13px] uppercase tracking-wider text-slate-500">Budget overview</div>
+                        <div className="mt-1 text-xl font-semibold text-white">Totals</div>
                       </div>
-                      <div className="text-xs text-slate-500">Recharts</div>
                     </div>
 
-                    <div className="mt-5 grid grid-cols-3 gap-3">
-                      <div className="glass rounded-2xl p-4">
-                        <div className="text-[11px] text-slate-400">Total</div>
-                        <div className="mt-1 text-sm font-semibold">
+                    <div className="mt-6 grid grid-cols-3 gap-4">
+                      <div className="rounded-xl border border-white/[0.04] bg-white/[0.02] p-4">
+                        <div className="text-[11px] text-slate-500">Total</div>
+                        <div className="mt-1.5 text-[13px] font-semibold text-white">
                           {formatCurrency(budgetTotals.total)}
                         </div>
                       </div>
-                      <div className="glass rounded-2xl p-4">
-                        <div className="text-[11px] text-slate-400">Spent</div>
-                        <div className="mt-1 text-sm font-semibold">
+                      <div className="rounded-xl border border-white/[0.04] bg-white/[0.02] p-4">
+                        <div className="text-[11px] text-slate-500">Spent</div>
+                        <div className="mt-1.5 text-[13px] font-semibold text-white">
                           {formatCurrency(budgetTotals.spent)}
                         </div>
                       </div>
-                      <div className="glass rounded-2xl p-4">
-                        <div className="text-[11px] text-slate-400">Remaining</div>
-                        <div className="mt-1 text-sm font-semibold">
+                      <div className="rounded-xl border border-white/[0.04] bg-white/[0.02] p-4">
+                        <div className="text-[11px] text-slate-500">Remaining</div>
+                        <div className="mt-1.5 text-[13px] font-semibold text-white">
                           {formatCurrency(budgetTotals.remaining)}
                         </div>
                       </div>
                     </div>
 
-                    <div className="mt-5 grid gap-4 md:grid-cols-2">
-                      <div className="glass rounded-2xl p-4">
-                        <div className="text-xs text-slate-400">Breakdown</div>
-                        <div className="mt-3 h-40">
+                    <div className="mt-6 grid gap-5 md:grid-cols-2">
+                      <div className="rounded-xl border border-white/[0.04] bg-white/[0.02] p-4">
+                        <div className="text-xs font-medium text-slate-500">Breakdown</div>
+                        <div className="mt-4 h-36">
                           <ResponsiveContainer width="100%" height="100%">
                             <PieChart>
                               <Pie
                                 data={budgetBreakdown}
                                 dataKey="value"
                                 nameKey="name"
-                                innerRadius={42}
-                                outerRadius={62}
+                                innerRadius={35}
+                                outerRadius={55}
                                 paddingAngle={2}
                               >
                                 {budgetBreakdown.map((d) => (
@@ -554,39 +549,42 @@ export default function DashboardPage() {
                               </Pie>
                               <Tooltip
                                 contentStyle={{
-                                  background: 'rgba(2, 6, 23, 0.85)',
+                                  background: 'rgba(10, 10, 10, 0.95)',
                                   border: '1px solid rgba(255,255,255,0.10)',
-                                  borderRadius: 12,
+                                  borderRadius: 8,
+                                  fontSize: '12px'
                                 }}
-                                labelStyle={{ color: 'rgba(226,232,240,0.9)' }}
-                                itemStyle={{ color: 'rgba(226,232,240,0.9)' }}
+                                labelStyle={{ color: 'rgba(255,255,255,0.7)' }}
+                                itemStyle={{ color: 'rgba(255,255,255,0.9)' }}
                               />
                             </PieChart>
                           </ResponsiveContainer>
                         </div>
                       </div>
 
-                      <div className="glass rounded-2xl p-4">
-                        <div className="text-xs text-slate-400">By trip</div>
-                        <div className="mt-3 h-40">
+                      <div className="rounded-xl border border-white/[0.04] bg-white/[0.02] p-4">
+                        <div className="text-xs font-medium text-slate-500">By trip</div>
+                        <div className="mt-4 h-36">
                           <ResponsiveContainer width="100%" height="100%">
-                            <BarChart data={budgetByTrip} margin={{ left: 6, right: 6, top: 4, bottom: 0 }}>
-                              <CartesianGrid stroke="rgba(255,255,255,0.06)" vertical={false} />
+                            <BarChart data={budgetByTrip} margin={{ left: 0, right: 0, top: 0, bottom: 0 }}>
+                              <CartesianGrid stroke="rgba(255,255,255,0.04)" vertical={false} />
                               <XAxis
                                 dataKey="name"
                                 stroke="rgba(148,163,184,0.5)"
                                 tickLine={false}
                                 axisLine={false}
+                                fontSize={11}
                               />
                               <YAxis hide />
                               <Tooltip
                                 contentStyle={{
-                                  background: 'rgba(2, 6, 23, 0.85)',
+                                  background: 'rgba(10, 10, 10, 0.95)',
                                   border: '1px solid rgba(255,255,255,0.10)',
-                                  borderRadius: 12,
+                                  borderRadius: 8,
+                                  fontSize: '12px'
                                 }}
-                                labelStyle={{ color: 'rgba(226,232,240,0.9)' }}
-                                itemStyle={{ color: 'rgba(226,232,240,0.9)' }}
+                                labelStyle={{ color: 'rgba(255,255,255,0.7)' }}
+                                itemStyle={{ color: 'rgba(255,255,255,0.9)' }}
                               />
                               <Bar dataKey="spent" stackId="a" fill="rgba(56, 189, 248, 0.75)" radius={[6, 6, 0, 0]} />
                               <Bar
@@ -605,12 +603,11 @@ export default function DashboardPage() {
                   <GlassCard className="p-6">
                     <div className="flex items-center justify-between">
                       <div>
-                        <div className="text-sm text-slate-400">Momentum</div>
-                        <div className="mt-1 text-lg font-semibold">This week</div>
+                        <div className="text-[13px] uppercase tracking-wider text-slate-500">Momentum</div>
+                        <div className="mt-1 text-xl font-semibold text-white">This week</div>
                       </div>
-                      <div className="text-xs text-slate-500">smooth transitions</div>
                     </div>
-                    <div className="mt-4 h-44">
+                    <div className="mt-6 h-44">
                       <ResponsiveContainer width="100%" height="100%">
                         <LineChart data={chartData} margin={{ left: 8, right: 12, top: 12, bottom: 0 }}>
                           <XAxis
@@ -618,16 +615,18 @@ export default function DashboardPage() {
                             stroke="rgba(148,163,184,0.5)"
                             tickLine={false}
                             axisLine={false}
+                            fontSize={11}
                           />
                           <YAxis hide domain={[0, 100]} />
                           <Tooltip
                             contentStyle={{
-                              background: 'rgba(2, 6, 23, 0.85)',
-                              border: '1px solid rgba(255,255,255,0.10)',
-                              borderRadius: 12,
-                            }}
-                            labelStyle={{ color: 'rgba(226,232,240,0.9)' }}
-                            itemStyle={{ color: 'rgba(226,232,240,0.9)' }}
+                                  background: 'rgba(10, 10, 10, 0.95)',
+                                  border: '1px solid rgba(255,255,255,0.10)',
+                                  borderRadius: 8,
+                                  fontSize: '12px'
+                                }}
+                                labelStyle={{ color: 'rgba(255,255,255,0.7)' }}
+                                itemStyle={{ color: 'rgba(255,255,255,0.9)' }}
                           />
                           <Line
                             type="monotone"
@@ -648,38 +647,36 @@ export default function DashboardPage() {
               <GlassCard className="p-6">
                 <div className="flex items-center justify-between">
                   <div>
-                    <div className="text-sm text-slate-400">Popular destinations</div>
-                    <div className="mt-1 text-lg font-semibold">Swipe to explore</div>
+                    <div className="text-[13px] uppercase tracking-wider text-slate-500">Popular destinations</div>
+                    <div className="mt-1 text-xl font-semibold text-white">Explore ideas</div>
                   </div>
-                  <div className="text-xs text-slate-500">carousel</div>
                 </div>
 
-                <div className="mt-5 overflow-x-auto">
-                  <div className="flex min-w-max gap-4 pr-2">
+                <div className="mt-6 overflow-x-auto pb-4">
+                  <div className="flex min-w-max gap-5 pr-2">
                     {mockDestinations.map((d) => {
                       const a = accentClasses(d.accent)
                       return (
                         <motion.div
                           key={d.id}
-                          whileHover={{ y: -4, scale: 1.01 }}
-                          transition={{ type: 'spring', stiffness: 380, damping: 26 }}
-                          className="w-64 shrink-0"
+                          whileHover={{ y: -2, scale: 1.01 }}
+                          transition={{ type: 'spring', stiffness: 400, damping: 30 }}
+                          className="w-[280px] shrink-0"
                         >
-                          <div className={`glass glass-hover rounded-2xl p-4 ring-1 ${a.ring}`}>
-                            <div className="flex items-start justify-between gap-2">
+                          <div className={`rounded-xl border border-white/[0.04] bg-white/[0.02] p-5 hover:bg-white/[0.04] transition-colors`}>
+                            <div className="flex items-start justify-between gap-3">
                               <div>
-                                <div className="text-sm font-semibold">{d.name}</div>
-                                <div className="mt-1 text-xs text-slate-400">{d.country}</div>
+                                <div className="text-base font-semibold text-white">{d.name}</div>
+                                <div className="mt-1 text-[13px] text-slate-400">{d.country}</div>
                               </div>
-                              <div className={`rounded-full border px-2.5 py-1 text-[11px] ${a.badge}`}>
+                              <div className={`rounded-lg border px-2.5 py-1 text-[11px] font-medium ${a.badge}`}>
                                 Best: {d.bestSeason}
                               </div>
                             </div>
-                            <div className="mt-3 text-xs text-slate-300/90">{d.vibe}</div>
-                            <div className="mt-4 h-2 rounded-full bg-white/5">
-                              <div className="h-full w-2/3 rounded-full bg-gradient-to-r from-cyan-400/60 to-fuchsia-400/60" />
+                            <div className="mt-4 text-[13px] leading-relaxed text-slate-300">{d.vibe}</div>
+                            <div className="mt-5 h-1.5 rounded-full bg-white/[0.04]">
+                              <div className="h-full w-2/3 rounded-full bg-gradient-to-r from-cyan-400 to-fuchsia-400" />
                             </div>
-                            <div className="mt-2 text-[11px] text-slate-500">popularity index (mock)</div>
                           </div>
                         </motion.div>
                       )

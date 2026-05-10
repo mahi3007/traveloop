@@ -25,9 +25,9 @@ export default function AppLayout({ title, children }: Props) {
 
   return (
     <div className="min-h-full">
-      <header className="sticky top-0 z-10 border-b border-white/[0.06] bg-slate-950/40 backdrop-blur-xl">
-        <div className="mx-auto flex max-w-5xl items-center justify-between px-4 py-4">
-          <div className="flex items-center gap-5">
+      <header className="sticky top-0 z-10 border-b border-white/5 bg-[#050505]/70 backdrop-blur-lg">
+        <div className="mx-auto flex max-w-5xl items-center justify-between px-4 py-3">
+          <div className="flex items-center gap-6">
             <Logo />
             <nav className="hidden items-center gap-1 md:flex">
               {navLinks.map((link) => {
@@ -37,10 +37,10 @@ export default function AppLayout({ title, children }: Props) {
                     key={link.path}
                     type="button"
                     onClick={() => navigate(link.path)}
-                    className={`rounded-xl px-3 py-1.5 text-sm transition-colors ${
+                    className={`rounded-lg px-3 py-1.5 text-[13px] font-medium transition-all ${
                       active
-                        ? 'bg-white/[0.10] text-slate-100'
-                        : 'text-slate-400 hover:bg-white/[0.06] hover:text-slate-200'
+                        ? 'bg-white/10 text-white'
+                        : 'text-slate-400 hover:bg-white/5 hover:text-slate-200'
                     }`}
                   >
                     {link.label}

@@ -108,7 +108,7 @@ export default function CityCard({
       exit={{ opacity: 0, y: -10, scale: 0.98 }}
       whileHover={isDragging ? undefined : { y: -2 }}
       transition={{ duration: 0.25, type: 'spring', stiffness: 280, damping: 28 }}
-      className={`glass rounded-2xl ring-1 ${a.ring} overflow-hidden`}
+      className={`rounded-[1.25rem] border border-white/[0.04] bg-white/[0.02] overflow-hidden hover:border-white/[0.08] transition-colors`}
     >
       {/* Accent glow strip */}
       <div
