@@ -1,0 +1,33 @@
+# Dependencies
+**/node_modules/
+
+# Build outputs
+client/dist/
+server/dist/
+
+# Env files
+**/.env
+**/.env.*
+!**/.env.example
+**/.env.local
+
+# Logs
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Tooling caches
+**/.vite/
+**/.turbo/
+**/.parcel-cache/
+**/.eslintcache
+**/*.tsbuildinfo
+
+# Prisma
+server/prisma/dev.db
+server/prisma/dev.db-journal
+server/prisma/seed.js
+
+# OS/editor
+.DS_Store
+.vscode/

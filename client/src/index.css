@@ -1,0 +1,87 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html,
+  body,
+  #root {
+    height: 100%;
+  }
+
+  body {
+    @apply bg-slate-950 text-slate-100 antialiased;
+    background-image: theme('backgroundImage.radial-glow');
+    background-attachment: fixed;
+  }
+}
+
+@layer components {
+  .glass {
+    @apply border border-glass bg-white/[0.06] backdrop-blur-xl shadow-glow;
+  }
+
+  .glass-hover {
+    @apply transition-colors hover:bg-white/[0.10];
+  }
+
+  .gradient-text {
+    @apply bg-gradient-to-r from-cyan-300 via-violet-300 to-fuchsia-300 bg-clip-text text-transparent;
+  }
+
+  .tl-input {
+    @apply w-full rounded-xl border border-glass bg-white/[0.06] px-4 py-3 text-slate-100 placeholder:text-slate-400 outline-none;
+    @apply focus:border-cyan-300/40 focus:ring-2 focus:ring-cyan-400/30;
+  }
+
+  .tl-btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl border border-glass bg-white/[0.06] px-4 py-3 font-medium;
+    @apply transition-colors hover:bg-white/[0.10];
+  }
+
+  .tl-btn-primary {
+    @apply bg-gradient-to-r from-cyan-400/20 to-fuchsia-400/20;
+    @apply hover:from-cyan-400/30 hover:to-fuchsia-400/30;
+  }
+
+  .animated-gradient {
+    background: linear-gradient(
+      120deg,
+      rgba(6, 182, 212, 0.22),
+      rgba(168, 85, 247, 0.18),
+      rgba(217, 70, 239, 0.18),
+      rgba(6, 182, 212, 0.20)
+    );
+    background-size: 250% 250%;
+    animation: gradientShift 12s ease-in-out infinite;
+  }
+
+  .noise {
+    background-image: url('data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22120%22 height=%22120%22 viewBox=%220 0 120 120%22%3E%3Cfilter id=%22n%22 x=%220%22 y=%220%22%3E%3CfeTurbulence type=%22fractalNoise%22 baseFrequency=%220.8%22 numOctaves=%223%22 stitchTiles=%22stitch%22/%3E%3C/filter%3E%3Crect width=%22120%22 height=%22120%22 filter=%22url(%23n)%22 opacity=%220.35%22/%3E%3C/svg%3E');
+  }
+
+  .map-grid {
+    background-image:
+      linear-gradient(rgba(255, 255, 255, 0.06) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255, 255, 255, 0.06) 1px, transparent 1px);
+    background-size: 56px 56px;
+    -webkit-mask-image: radial-gradient(
+      ellipse at center,
+      rgba(0, 0, 0, 1),
+      rgba(0, 0, 0, 0)
+    );
+    mask-image: radial-gradient(ellipse at center, rgba(0, 0, 0, 1), rgba(0, 0, 0, 0));
+  }
+}
+
+@keyframes gradientShift {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
