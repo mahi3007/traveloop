@@ -1,6 +1,7 @@
 import { AnimatePresence } from 'framer-motion'
 import { Navigate, Route, Routes, useLocation } from 'react-router-dom'
 import Dashboard from '../pages/Dashboard'
+import ItineraryBuilder from '../pages/ItineraryBuilder'
 import Login from '../pages/Login'
 import Signup from '../pages/Signup'
 import Spinner from '../components/ui/Spinner'
@@ -38,6 +39,14 @@ export default function AppRouter() {
           element={
             <ProtectedRoute>
               <Dashboard />
+            </ProtectedRoute>
+          }
+        />
+        <Route
+          path="/itinerary"
+          element={
+            <ProtectedRoute>
+              <ItineraryBuilder />
             </ProtectedRoute>
           }
         />
