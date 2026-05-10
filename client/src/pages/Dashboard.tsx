@@ -25,11 +25,9 @@ import { getDashboardSummary, type DashboardSummary } from '../services/dashboar
 function fallbackSummary(): DashboardSummary {
   const days = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun']
   return {
-    tripsPlanned: 2,
-    upcomingTrips: [
-      { name: 'Tokyo Loop', startDate: '2026-06-14' },
-      { name: 'Reykjavík Aurora', startDate: '2026-09-03' },
-    ],
+    tripsPlanned: mockTrips.length,
+    upcomingTrips: mockTrips,
+    popularDestinations: mockDestinations,
     activitySeries: days.map((day, i) => ({ day, score: 30 + i * 8 })),
   }
 }
