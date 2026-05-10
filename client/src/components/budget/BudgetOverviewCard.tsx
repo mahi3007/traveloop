@@ -1,6 +1,7 @@
 import { AnimatePresence, motion } from 'framer-motion'
 import type { BudgetAnalysis } from '../../lib/budgetEngine'
 import { formatUSD, healthColor } from '../../lib/budgetEngine'
+import AnimatedNumber from './AnimatedNumber'
 
 type Props = {
   analysis: BudgetAnalysis
@@ -10,12 +11,14 @@ type Props = {
 function StatPill({
   label,
   value,
+  isCurrency = false,
   sub,
   accent = 'slate',
   delay = 0,
 }: {
   label: string
-  value: string
+  value: number
+  isCurrency?: boolean
   sub?: string
   accent?: 'cyan' | 'violet' | 'fuchsia' | 'emerald' | 'rose' | 'slate'
   delay?: number
@@ -42,13 +45,13 @@ function StatPill({
       <div className="relative">
         <div className="text-xs text-slate-500">{label}</div>
         <motion.div
-          key={value}
+          key={label}
           initial={{ opacity: 0, y: -4 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.25 }}
           className={`mt-1.5 text-2xl font-semibold ${a.text}`}
         >
-          {value}
+          <AnimatedNumber value={value} isCurrency={isCurrency} />
         </motion.div>
         {sub ? <div className="mt-1 text-[11px] text-slate-500">{sub}</div> : null}
       </div>
@@ -149,28 +152,32 @@ export default function BudgetOverviewCard({ analysis, itineraryName }: Props) {
       <div className="mt-6 grid grid-cols-2 gap-3 sm:grid-cols-4">
         <StatPill
           label="Total budget"
-          value={formatUSD(totalBudget)}
+          value={totalBudget}
+          isCurrency
           sub="overall cap"
           accent="cyan"
           delay={0.05}
         />
         <StatPill
           label="Total spent"
-          value={formatUSD(totalSpent)}
+          value={totalSpent}
+          isCurrency
           sub={`${overallPct}% of budget`}
           accent={health === 'over' ? 'rose' : health === 'critical' ? 'fuchsia' : 'violet'}
           delay={0.1}
         />
         <StatPill
           label="Remaining"
-          value={formatUSD(totalRemaining)}
+          value={totalRemaining}
+          isCurrency
           sub={totalRemaining === 0 ? 'Exceeded!' : 'available'}
           accent={totalRemaining === 0 ? 'rose' : 'emerald'}
           delay={0.15}
         />
         <StatPill
           label="Daily avg cost"
-          value={formatUSD(avgDailyCost)}
+          value={avgDailyCost}
+          isCurrency
           sub={peakDay ? `peak: ${peakDay.label}` : 'per day'}
           accent="slate"
           delay={0.2}

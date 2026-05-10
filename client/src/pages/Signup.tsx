@@ -49,8 +49,9 @@ export default function SignupPage() {
       await signup({ name, email, password })
       toast.success('Account created', 'Welcome to Traveloop.')
       navigate('/dashboard', { replace: true })
-    } catch (err: any) {
-      const message = err?.response?.data?.message ?? 'Signup failed. Please try again.'
+    } catch (err: unknown) {
+      // eslint-disable-next-line @typescript-eslint/no-explicit-any
+      const message = (err as any)?.response?.data?.message ?? 'Signup failed. Please try again.'
       setFormError(message)
       toast.error('Signup failed', message)
     } finally {

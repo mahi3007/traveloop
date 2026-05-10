@@ -202,9 +202,10 @@ export default function DashboardPage() {
       try {
         const res = await getDashboardSummary()
         if (alive) setData(res)
-      } catch (err: any) {
+      } catch (err: unknown) {
         if (alive) {
-          setError(err?.response?.data?.message ?? 'Using local demo data (API unavailable).')
+          // eslint-disable-next-line @typescript-eslint/no-explicit-any
+          setError((err as any)?.response?.data?.message ?? 'Using local demo data (API unavailable).')
           setData(fallbackSummary())
         }
       }

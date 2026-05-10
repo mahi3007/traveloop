@@ -16,6 +16,7 @@ type ToastContextValue = {
   info: (title: string, message?: string) => void
 }
 
+// eslint-disable-next-line react-refresh/only-export-components
 export const ToastContext = createContext<ToastContextValue | null>(null)
 
 function colorFor(type: ToastType) {

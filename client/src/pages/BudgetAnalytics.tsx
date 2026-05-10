@@ -1,5 +1,5 @@
 import { motion } from 'framer-motion'
-import { useMemo, useState } from 'react'
+import { useMemo } from 'react'
 import AnimatedBackground from '../components/auth/AnimatedBackground'
 import BudgetOverviewCard from '../components/budget/BudgetOverviewCard'
 import BudgetStressIndicator from '../components/budget/BudgetStressIndicator'
@@ -9,7 +9,7 @@ import SpendingBreakdownChart from '../components/budget/SpendingBreakdownChart'
 import PageTransition from '../components/ui/PageTransition'
 import AppLayout from '../layouts/AppLayout'
 import { analyzeItinerary } from '../lib/budgetEngine'
-import { mockItinerary } from '../lib/itineraryMock'
+import { useItinerary } from '../hooks/useItinerary'
 
 const pageVariants = {
   hidden: { opacity: 0 },
@@ -25,9 +25,7 @@ const sectionVariants = {
 } as const
 
 export default function BudgetAnalytics() {
-  // In production this would come from a shared context/store.
-  // For now, reads directly from the same mock source as ItineraryBuilder.
-  const [itinerary] = useState(mockItinerary)
+  const { itinerary } = useItinerary()
 
   const analysis = useMemo(() => analyzeItinerary(itinerary), [itinerary])
 

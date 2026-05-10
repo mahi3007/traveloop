@@ -20,6 +20,7 @@ type AuthContextValue = {
   refresh: () => Promise<void>
 }
 
+// eslint-disable-next-line react-refresh/only-export-components
 export const AuthContext = createContext<AuthContextValue | null>(null)
 
 export default function AuthProvider({ children }: PropsWithChildren) {
@@ -58,6 +59,7 @@ export default function AuthProvider({ children }: PropsWithChildren) {
   }, [])
 
   useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect
     refresh()
   }, [refresh])
 

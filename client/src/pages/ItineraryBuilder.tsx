@@ -10,7 +10,6 @@ import {
 } from '@dnd-kit/core'
 import {
   SortableContext,
-  arrayMove,
   useSortable,
   verticalListSortingStrategy,
 } from '@dnd-kit/sortable'
@@ -22,11 +21,12 @@ import AddActivityModal from '../components/itinerary/AddActivityModal'
 import AddCityModal from '../components/itinerary/AddCityModal'
 import CityCard from '../components/itinerary/CityCard'
 import ItineraryRouteFlow from '../components/itinerary/ItineraryRouteFlow'
+import BudgetMiniPanel from '../components/budget/BudgetMiniPanel'
 import { accentClasses } from '../components/itinerary/itineraryStyles'
 import PageTransition from '../components/ui/PageTransition'
 import AppLayout from '../layouts/AppLayout'
 import type { ActivityMock, CityMock } from '../lib/itineraryMock'
-import { mockItinerary } from '../lib/itineraryMock'
+import { useItinerary } from '../hooks/useItinerary'
 
 // ── Page-level animation variants ────────────────────────────────────────────
 const pageVariants = {
@@ -130,7 +130,18 @@ function StatCard({
 
 // ── Main page ─────────────────────────────────────────────────────────────────
 export default function ItineraryBuilder() {
-  const [itinerary, setItinerary] = useState(mockItinerary)
+  const {
+    itinerary,
+    addCity: handleAddCity,
+    deleteCity: handleDeleteCity,
+    updateCity: handleUpdateCity,
+    reorderCities,
+    renameItinerary,
+    addActivity,
+    updateActivity: handleUpdateActivity,
+    deleteActivity: handleDeleteActivity,
+  } = useItinerary()
+
   const [showAddCity, setShowAddCity] = useState(false)
   const [addActivityTarget, setAddActivityTarget] = useState<{
     cityId: string
@@ -165,75 +176,18 @@ export default function ItineraryBuilder() {
     return sum + Math.max(1, Math.round((e.getTime() - s.getTime()) / 86_400_000))
   }, 0)
 
-  // ── City CRUD ────────────────────────────────────────────────────────────────
-  const handleAddCity = useCallback((city: Omit<CityMock, 'activities'>) => {
-    setItinerary((prev) => ({
-      ...prev,
-      cities: [...prev.cities, { ...city, activities: [] }],
-    }))
-  }, [])
-
-  const handleDeleteCity = useCallback((cityId: string) => {
-    setItinerary((prev) => ({
-      ...prev,
-      cities: prev.cities.filter((c) => c.id !== cityId),
-    }))
-  }, [])
-
-  const handleUpdateCity = useCallback((updated: CityMock) => {
-    setItinerary((prev) => ({
-      ...prev,
-      cities: prev.cities.map((c) => (c.id === updated.id ? updated : c)),
-    }))
-  }, [])
-
-  // ── Activity CRUD ─────────────────────────────────────────────────────────────
-  const handleUpdateActivity = useCallback((cityId: string, updated: ActivityMock) => {
-    setItinerary((prev) => ({
-      ...prev,
-      cities: prev.cities.map((c) =>
-        c.id === cityId
-          ? { ...c, activities: c.activities.map((a) => (a.id === updated.id ? updated : a)) }
-          : c,
-      ),
-    }))
-  }, [])
-
-  const handleDeleteActivity = useCallback((cityId: string, activityId: string) => {
-    setItinerary((prev) => ({
-      ...prev,
-      cities: prev.cities.map((c) =>
-        c.id === cityId
-          ? { ...c, activities: c.activities.filter((a) => a.id !== activityId) }
-          : c,
-      ),
-    }))
-  }, [])
+  // ── City CRUD & Activity CRUD (Moved to Context) ─────────────────────────
 
   const handleAddActivityRequest = useCallback((cityId: string, dayIndex: number) => {
     setAddActivityTarget({ cityId, dayIndex })
   }, [])
 
-  const handleAddActivity = useCallback(
+  const handleAddActivitySubmit = useCallback(
     (activity: Omit<ActivityMock, 'id'>) => {
       if (!addActivityTarget) return
-      const { cityId } = addActivityTarget
-      setItinerary((prev) => ({
-        ...prev,
-        cities: prev.cities.map((c) =>
-          c.id === cityId
-            ? {
-                ...c,
-                activities: [
-                  ...c.activities,
-                  { ...activity, id: `a_${crypto.randomUUID()}` },
-                ],
-              }
-            : c,
-        ),
-      }))
+      addActivity(addActivityTarget.cityId, activity)
     },
-    [addActivityTarget],
+    [addActivityTarget, addActivity],
   )
 
   // ── Drag-and-drop ─────────────────────────────────────────────────────────────
@@ -245,19 +199,14 @@ export default function ItineraryBuilder() {
     const { active, over } = event
     setActiveDragId(null)
     if (!over || active.id === over.id) return
-    setItinerary((prev) => {
-      const oldIndex = prev.cities.findIndex((c) => c.id === active.id)
-      const newIndex = prev.cities.findIndex((c) => c.id === over.id)
-      if (oldIndex === -1 || newIndex === -1) return prev
-      return { ...prev, cities: arrayMove(prev.cities, oldIndex, newIndex) }
-    })
+    reorderCities(String(active.id), String(over.id))
   }
 
   // ── Name editing ──────────────────────────────────────────────────────────────
   function saveItineraryName() {
     const n = itineraryName.trim()
     if (!n) return
-    setItinerary((prev) => ({ ...prev, name: n }))
+    renameItinerary(n)
     setEditingName(false)
   }
 
@@ -280,13 +229,16 @@ export default function ItineraryBuilder() {
             {/* ── Page header ── */}
             <motion.div variants={sectionVariants} className="grid gap-4 md:grid-cols-12">
               <div className="md:col-span-8">
-                <div className="inline-flex items-center gap-2 rounded-full border border-glass bg-white/[0.06] px-3 py-1 text-xs text-slate-200/90">
-                  <motion.span
-                    className="h-2 w-2 rounded-full bg-fuchsia-300/70"
-                    animate={{ opacity: [0.5, 1, 0.5] }}
-                    transition={{ duration: 2, repeat: Infinity }}
-                  />
-                  itinerary builder
+                <div className="flex flex-wrap items-center gap-3">
+                  <div className="inline-flex items-center gap-2 rounded-full border border-glass bg-white/[0.06] px-3 py-1 text-xs text-slate-200/90">
+                    <motion.span
+                      className="h-2 w-2 rounded-full bg-fuchsia-300/70"
+                      animate={{ opacity: [0.5, 1, 0.5] }}
+                      transition={{ duration: 2, repeat: Infinity }}
+                    />
+                    itinerary builder
+                  </div>
+                  <BudgetMiniPanel />
                 </div>
 
                 {editingName ? (
@@ -520,7 +472,7 @@ export default function ItineraryBuilder() {
         dayIndex={addActivityTarget?.dayIndex ?? 0}
         dayLabel={`Day ${(addActivityTarget?.dayIndex ?? 0) + 1}`}
         onClose={() => setAddActivityTarget(null)}
-        onAdd={handleAddActivity}
+        onAdd={handleAddActivitySubmit}
       />
     </AppLayout>
   )

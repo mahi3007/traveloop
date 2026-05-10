@@ -3,7 +3,7 @@ import { Navigate, useLocation } from 'react-router-dom'
 import Spinner from '../components/ui/Spinner'
 import { useAuth } from '../hooks/useAuth'
 
-type Props = PropsWithChildren<{}>
+type Props = PropsWithChildren
 
 export default function ProtectedRoute({ children }: Props) {
   const location = useLocation()

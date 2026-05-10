@@ -51,8 +51,9 @@ export default function LoginPage() {
       await login({ email, password })
       toast.success('Welcome back', 'Session verified and ready.')
       navigate(redirectTo, { replace: true })
-    } catch (err: any) {
-      const message = err?.response?.data?.message ?? 'Login failed. Please try again.'
+    } catch (err: unknown) {
+      // eslint-disable-next-line @typescript-eslint/no-explicit-any
+      const message = (err as any)?.response?.data?.message ?? 'Login failed. Please try again.'
       setFormError(message)
       toast.error('Login failed', message)
     } finally {
